@@ -1,0 +1,36 @@
+/* تعيين الخط الرئيسي للموقع وخلفية الصفحة ولون النص */
+body {
+    font-family: 'Cairo', sans-serif; /* استخدام خط القاهرة */
+    background-color: #0a0a0a; /* لون خلفية أسود داكن جداً */
+    color: #fff; /* لون نص أبيض */
+}
+
+/* تنسيق خلفية القسم الرئيسي (Hero Section) مع إضافة طبقة تعتيم */
+.hero-bg {
+    /* دمج تدرج لوني أسود مع صورة الخلفية لتسهيل قراءة النص */
+    background-image: linear-gradient(to bottom, rgba(17, 17, 17, 0.8), rgba(10, 10, 10, 1)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1934&auto=format&fit=crop');
+    background-size: cover; /* جعل الصورة تغطي كامل المساحة */
+    background-position: center; /* تمركز الصورة في المنتصف */
+    background-attachment: fixed; /* تثبيت الخلفية عند التمرير (Parallax effect) */
+}
+
+/* إضافة تأثير تكبير وتدوير بسيط للصور عند مرور الفأرة عليها في قائمة الطعام */
+.menu-item:hover img {
+    transform: scale(1.1) rotate(2deg); /* تكبير بنسبة 10% وتدوير بمقدار درجتين */
+}
+
+/* تخصيص شكل شريط التمرير (Scrollbar) للمتصفحات التي تدعم webkit */
+::-webkit-scrollbar {
+    width: 8px; /* عرض شريط التمرير */
+}
+
+/* تنسيق المسار الذي يتحرك فيه شريط التمرير */
+::-webkit-scrollbar-track {
+    background: #111; /* لون المسار */
+}
+
+/* تنسيق الجزء المتحرك من شريط التمرير */
+::-webkit-scrollbar-thumb {
+    background: #ff4a00; /* لون المقبض باللون البرتقالي (اللون التجاري) */
+    border-radius: 4px; /* زوايا مستديرة للمقبض */
+}

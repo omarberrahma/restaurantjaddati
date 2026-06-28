@@ -1,0 +1,279 @@
+<!DOCTYPE html> <!-- تعريف نوع المستند كـ HTML5 -->
+<html lang="ar" dir="rtl"> <!-- بداية وسم HTML مع تحديد اللغة العربية واتجاه النص من اليمين لليسار -->
+<head> <!-- بداية رأس الصفحة الذي يحتوي على المعلومات الوصفية والروابط الخارجية -->
+    <meta charset="UTF-8"> <!-- تحديد ترميز الأحرف العالمي لضمان ظهور اللغة العربية بشكل صحيح -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- ضبط عرض الصفحة ليتناسب مع شاشات الهواتف والأجهزة المختلفة -->
+
+    <!-- عنوان الصفحة الذي يظهر في لسان المتصفح، مع وسم i18n لدعم الترجمة -->
+    <title data-i18n="title">مطعم جدتي | أشهى الأطباق الوهرانية</title>
+
+    <!-- جلب مكتبة Tailwind CSS من خادم خارجي لتنسيق العناصر بسهولة -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- جلب مكتبة Font Awesome لعرض الأيقونات مثل أيقونة الواتساب وأدوات الطعام -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- جلب خط "Cairo" من خطوط جوجل وهو خط مناسب جداً للمواقع العربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        // كود برمجي لضبط إعدادات Tailwind وتخصيص الألوان والخطوط الخاصة بالموقع
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#ff4a00',      /* تحديد اللون البرتقالي كلون الهوية البصرية للمطعم */
+                        dark: '#111111',       /* تحديد اللون الأسود الفاخر للخلفيات الثانوية */
+                        darker: '#0a0a0a',      /* تحديد اللون الأسود الداكن جداً للخلفية الرئيسية */
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'], /* تعيين خط القاهرة كخط افتراضي للنصوص */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ربط ملف التنسيقات الخارجي style.css الذي يحتوي على لمساتنا الخاصة -->
+    <link rel="stylesheet" href="style.css">
+</head> <!-- نهاية رأس الصفحة -->
+<body class="antialiased overflow-x-hidden selection:bg-brand selection:text-white"> <!-- بداية محتوى الصفحة مع منع التمرير الأفقي الزائد -->
+
+    <!-- شريط التنقل العلوي (Navbar) مثبت في أعلى الصفحة -->
+    <nav class="fixed w-full top-0 z-50 bg-dark/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <!-- حاوية لتوسيط المحتوى بحد أقصى للعرض -->
+            <div class="flex items-center justify-between h-20"> <!-- توزيع العناصر (الشعار، الروابط، الأزرار) بشكل متساوي -->
+
+                <!-- شعار المطعم واسمه -->
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-utensils text-brand text-3xl"></i> <!-- أيقونة أدوات طعام -->
+                    <span class="font-bold text-2xl tracking-wide">جدتي<span class="text-brand">.</span></span> <!-- اسم المطعم -->
+                </div>
+
+                <!-- روابط التنقل السريع تظهر في الشاشات الكبيرة فقط -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 space-x-reverse">
+                        <a href="#home" data-i18n="home" class="text-white hover:text-brand px-3 py-2 rounded-md font-semibold transition">الرئيسية</a> <!-- رابط للقسم الأول -->
+                        <a href="#menu" data-i18n="menu" class="text-gray-300 hover:text-brand px-3 py-2 rounded-md font-semibold transition">قائمة الطعام</a> <!-- رابط للمنيو -->
+                        <a href="#reservation" data-i18n="reservation" class="text-gray-300 hover:text-brand px-3 py-2 rounded-md font-semibold transition">حجز طاولة</a> <!-- رابط للحجز -->
+                    </div>
+                </div>
+
+                <!-- أزرار تغيير اللغة والطلب الفوري -->
+                <div class="flex items-center gap-4">
+                    <!-- زر تبديل اللغة يستدعي دالة toggleLanguage من ملف JS -->
+                    <button onclick="toggleLanguage()" data-i18n="lang_btn" class="text-white hover:text-brand font-bold transition">
+                        English
+                    </button>
+                    <!-- زر اطلب الآن يوجه المستخدم لقسم قائمة الطعام -->
+                    <a href="#menu" data-i18n="order_now" class="bg-brand text-white px-6 py-2 rounded-full font-bold hover:bg-orange-600 transition shadow-lg shadow-brand/30">
+                        اطلب الآن
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav> <!-- نهاية شريط التنقل -->
+
+    <!-- قسم الترحيب الرئيسي (Hero Section) مع خلفية مميزة -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-right flex flex-col md:flex-row items-center w-full">
+            <div class="md:w-1/2 z-10 py-20"> <!-- محتوى الترحيب -->
+                <span data-i18n="hero_subtitle" class="text-brand font-bold tracking-wider mb-4 block uppercase text-sm">مذاق لا يُنسى، تجربة تقليدية</span>
+                <!-- العنوان الرئيسي مع تأثير التدرج اللوني -->
+                <h1 data-i18n="hero_title" class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                    أشهى الأطباق <br> الوهرانية على أصولها <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-orange-400">بلمسة جدتي</span>
+                </h1>
+                <p data-i18n="hero_desc" class="text-gray-300 text-lg mb-10 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                    نقدم لك تجربة طعام استثنائية تجمع بين عبق الماضي والمكونات الطازجة لنضمن لك طبقاً يحاكي ذكريات الطفولة.
+                </p>
+                <!-- أزرار دعوة المستخدم لاتخاذ إجراء (Call to Action) -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#menu" class="bg-brand text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-orange-600 transition shadow-xl shadow-brand/20 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-bowl-food"></i> <span data-i18n="browse_menu">تصفح المنيو</span>
+                    </a>
+                    <a href="#reservation" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-dark transition flex items-center justify-center gap-3">
+                        <i class="fa-regular fa-calendar-check"></i> <span data-i18n="book_table">احجز طاولتك</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section> <!-- نهاية قسم الترحيب -->
+
+    <!-- قسم قائمة الطعام (Menu Section) يعرض الأطباق الشعبية الوهرانية -->
+    <section id="menu" class="py-24 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- عنوان قسم المنيو مع خط زخرفي تحته -->
+            <div class="text-center mb-16">
+                <span data-i18n="menu_title" class="text-brand font-bold text-sm tracking-wider uppercase">أطباقنا التقليدية</span>
+                <h2 data-i18n="menu_subtitle" class="text-4xl font-black text-white mt-2">الأكثر طلباً لدينا</h2>
+                <div class="w-24 h-1 bg-brand mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <!-- شبكة تعرض الأطباق الثلاثة الرئيسية -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+                <!-- بطاقة الطبق الأول: حريرة وهرانية -->
+                <div class="menu-item bg-dark rounded-2xl overflow-hidden border border-gray-800 hover:border-brand transition group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=1742&auto=format&fit=crop" alt="حريرة" class="w-full h-full object-cover transition duration-500">
+                        <div class="absolute top-4 right-4 bg-brand text-white font-bold py-1 px-3 rounded-full text-sm" data-i18n="tag_traditional">تقليدي</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-2xl font-bold" data-i18n="item1_title">حريرة وهرانية</h3>
+                            <span class="text-brand font-black text-xl">800 DA</span>
+                        </div>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed" data-i18n="item1_desc">حساء تقليدي غني بالتوابل الوهرانية والأعشاب المنسمة، يقدم ساخناً مع الليمون والكسبر.</p>
+                        <button class="w-full bg-gray-800 hover:bg-brand text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> <span data-i18n="add_to_order">اطلب الآن</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة الطبق الثاني: سمك مشوي -->
+                <div class="menu-item bg-dark rounded-2xl overflow-hidden border border-gray-800 hover:border-brand transition group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd679?q=80&w=1740&auto=format&fit=crop" alt="سمك مشوي" class="w-full h-full object-cover transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-2xl font-bold" data-i18n="item2_title">سمك مشوي على الجمر</h3>
+                            <span class="text-brand font-black text-xl">1500 DA</span>
+                        </div>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed" data-i18n="item2_desc">سمك طازج من سواحل وهران متبل بخلطة الثوم والكمون، مشوي ببطء على الفحم الطبيعي.</p>
+                        <button class="w-full bg-gray-800 hover:bg-brand text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> <span data-i18n="add_to_order">اطلب الآن</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة الطبق الثالث: سمك مقلي -->
+                <div class="menu-item bg-dark rounded-2xl overflow-hidden border border-gray-800 hover:border-brand transition group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1740&auto=format&fit=crop" alt="سمك مقلي" class="w-full h-full object-cover transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-2xl font-bold" data-i18n="item3_title">سمك مقلي مقرمش</h3>
+                            <span class="text-brand font-black text-xl">1200 DA</span>
+                        </div>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed" data-i18n="item3_desc">تشكيلة من أجود أنواع السمك المقلي بلمسة جدتي المقرمشة، تقدم مع البطاطس المقلية وصلصة الثوم.</p>
+                        <button class="w-full bg-gray-800 hover:bg-brand text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> <span data-i18n="add_to_order">اطلب الآن</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- زر إضافي لمشاهدة المنيو كاملاً -->
+            <div class="text-center mt-12">
+                <button class="text-white border border-gray-600 hover:border-brand hover:text-brand px-8 py-3 rounded-full font-bold transition">
+                    <span data-i18n="all_menu">عرض المنيو كاملاً</span> <i class="fa-solid fa-arrow-left ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </section> <!-- نهاية قسم قائمة الطعام -->
+
+    <!-- قسم حجز طاولة (Reservation Section) يحتوي على نموذج إدخال بيانات -->
+    <section id="reservation" class="py-24 bg-dark relative overflow-hidden">
+        <!-- تأثير بصري في الخلفية باستخدام شكل دائري ضبابي -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand rounded-full mix-blend-multiply filter blur-3xl opacity-10 transform translate-x-1/2 -translate-y-1/2"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-darker border border-gray-800 p-8 md:p-12 rounded-3xl shadow-2xl">
+                <!-- رأس قسم الحجز -->
+                <div class="text-center mb-10">
+                    <h2 data-i18n="reserve_title" class="text-3xl font-black text-white mb-4">احجز طاولتك الآن</h2>
+                    <p data-i18n="reserve_desc" class="text-gray-400">نضمن لك أجواءً عائلية دافئة، يرجى ملء البيانات لتأكيد حجزك.</p>
+                </div>
+
+                <!-- نموذج الحجز المدعم بحقول متنوعة -->
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- إدخال الاسم الكريم -->
+                        <div>
+                            <label data-i18n="name_label" class="block text-sm font-bold text-gray-400 mb-2">الاسم الكريم</label>
+                            <input type="text" data-i18n="name_label" class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition" placeholder="مثال: أحمد محمد">
+                        </div>
+                        <!-- إدخال رقم الهاتف للتواصل -->
+                        <div>
+                            <label data-i18n="phone_label" class="block text-sm font-bold text-gray-400 mb-2">رقم الهاتف</label>
+                            <input type="tel" data-i18n="phone_label" class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition" placeholder="أدخل رقمك للتواصل">
+                        </div>
+                        <!-- اختيار تاريخ الحجز -->
+                        <div>
+                            <label data-i18n="date_label" class="block text-sm font-bold text-gray-400 mb-2">التاريخ</label>
+                            <input type="date" class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition">
+                        </div>
+                        <!-- اختيار عدد الأشخاص من قائمة منسدلة -->
+                        <div>
+                            <label data-i18n="guests_label" class="block text-sm font-bold text-gray-400 mb-2">عدد الأشخاص</label>
+                            <select class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition">
+                                <option>شخصين</option>
+                                <option>3 إلى 4 أشخاص</option>
+                                <option>عائلة (5+ أشخاص)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- زر إرسال بيانات الحجز -->
+                    <button type="button" data-i18n="confirm_btn" class="w-full bg-brand text-white font-bold py-4 rounded-xl hover:bg-orange-600 transition shadow-lg shadow-brand/20 mt-4 text-lg">
+                        تأكيد الحجز
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section> <!-- نهاية قسم الحجز -->
+
+    <!-- تذييل الصفحة (Footer) يحتوي على معلومات التواصل واللوغو -->
+    <footer class="bg-darker border-t border-gray-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+                <!-- نبذة مختصرة عن المطعم -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <i class="fa-solid fa-utensils text-brand text-3xl"></i>
+                        <span class="font-bold text-2xl tracking-wide text-white">جدتي<span class="text-brand">.</span></span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">نقدم أفضل تجربة طعام تقليدي في مدينة وهران، حيث نجمع بين جودة المكونات وعبق الماضي لتقديم أطباق تفوق توقعاتك.</p>
+                </div>
+                <!-- عرض أوقات العمل للزبائن -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6" data-i18n="work_hours_title">أوقات العمل</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex justify-between border-b border-gray-800 pb-2"><span data-i18n="days_week">السبت - الأربعاء</span> <span data-i18n="hours_week">12:00 م - 11:00 م</span></li>
+                        <li class="flex justify-between border-b border-gray-800 pb-2"><span data-i18n="days_weekend">الخميس - الجمعة</span> <span data-i18n="hours_weekend">01:00 م - 01:00 ص</span></li>
+                    </ul>
+                </div>
+                <!-- تفاصيل الموقع الجغرافي ووسائل التواصل -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6" data-i18n="contact_title">تواصل معنا</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot text-brand mt-1"></i> <span data-i18n="location">حي العقيد لطفي، وهران</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-phone text-brand mt-1"></i> +213 555 00 00 00</li>
+                        <li class="flex gap-4 mt-6">
+                            <!-- روابط شبكات التواصل الاجتماعي -->
+                            <a href="#" class="w-10 h-10 rounded-full bg-dark flex items-center justify-center text-white hover:bg-brand transition"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-dark flex items-center justify-center text-white hover:bg-brand transition"><i class="fa-brands fa-tiktok"></i></a>
+                            <!-- زر واتساب يستدعي دالة التواصل من ملف JS -->
+                            <a href="#" class="w-10 h-10 rounded-full bg-dark flex items-center justify-center text-white hover:bg-brand transition" onclick="contactWhatsApp()"><i class="fa-brands fa-whatsapp"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- حقوق الموقع والمصمم -->
+            <div class="text-center text-gray-600 text-sm border-t border-gray-900 pt-8" data-i18n="copyright">
+                &copy; 2024 مطعم جدتي. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer> <!-- نهاية تذييل الصفحة -->
+
+    <!-- زر واتساب العائم لسهولة التواصل السريع من أي مكان في الصفحة -->
+    <button onclick="contactWhatsApp()" class="fixed bottom-8 left-8 z-50 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:bg-green-600 transition-all hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i> <!-- أيقونة واتساب -->
+    </button>
+
+    <!-- ربط ملف البرمجة الخارجي script.js الذي يحتوي على وظائف الترجمة والواتساب -->
+    <script src="script.js"></script>
+</body> <!-- نهاية محتوى المستند -->
+</html> <!-- نهاية ملف HTML -->
